@@ -1,7 +1,8 @@
 {
   "name": "goportal",
   "version": "1.0.0",
-  "description": "GoPortal — Role-Based Corporate Workspace Launcher — Express + SQLite + NGINX, frontend vanilla, demo-ready for Vercel",
+  "description": "GoPortal — Role-Based Corporate Workspace Launcher — Express + SQLite + NGINX, frontend vanilla, demo-ready for Vercel — https://goportal-one.vercel.app",
+  "homepage": "https://goportal-one.vercel.app",
   "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",

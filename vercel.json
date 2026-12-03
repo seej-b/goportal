@@ -1,21 +1,13 @@
 {
   "version": 2,
-  "buildCommand": "npm install",
-  "outputDirectory": ".",
   "functions": {
     "api/index.js": {
       "includeFiles": "frontend/**"
     }
   },
   "rewrites": [
-    { "source": "/api/:path*", "destination": "/api/index.js" },
-    { "source": "/shared/:path*", "destination": "/frontend/shared/:path*" },
-    { "source": "/asesor/:path*", "destination": "/frontend/portals/asesor/index.html" },
-    { "source": "/backoffice/:path*", "destination": "/frontend/portals/backoffice/index.html" },
-    { "source": "/soporte/:path*", "destination": "/frontend/portals/soporte/index.html" },
-    { "source": "/administracion/:path*", "destination": "/frontend/portals/administracion/index.html" },
-    { "source": "/admin/:path*", "destination": "/frontend/portals/admin/index.html" },
-    { "source": "/(.*)", "destination": "/frontend/shared/landing.html" }
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/(.*)", "destination": "/api/index.js" }
   ],
   "headers": [
     {
