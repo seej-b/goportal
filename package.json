@@ -1,14 +1,14 @@
 {
   "name": "goportal",
   "version": "1.0.0",
-  "description": "GoPortal — Role-Based Corporate Workspace Launcher — Express + SQLite + NGINX, frontend vanilla, demo-ready for Vercel — https://goportal-one.vercel.app",
+  "description": "GoPortal — Role-Based Corporate Workspace Launcher — proyecto de arquitectura y desarrollo propio para entornos multi-rol (v1.0.0), demo funcional en portafolio — https://goportal-one.vercel.app",
   "homepage": "https://goportal-one.vercel.app",
   "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",
     "seed": "node backend/seed.js",
     "dev": "nodemon backend/server.js",
-    "build": "node -e \"console.log('[build] GoPortal — no build step required (vanilla frontend). Verifying syntax...');\" && node --check backend/server.js && node --check backend/db.js && node --check backend/seed.js && node --check backend/auth.js && echo \"build ok\"",
+    "build": "node -e \"console.log('[build] GoPortal — no build step required (vanilla frontend). Verifying syntax...');\" && node --check backend/server.js && node --check backend/db.js && node --check backend/seed.js && node --check backend/auth.js && node -e \"require('fs').cpSync('frontend','public',{recursive:true}); console.log('public/ ready');\" && echo \"build ok\"",
     "typecheck": "node --check backend/server.js && node --check backend/db.js && node --check backend/seed.js"
   },
   "engines": {

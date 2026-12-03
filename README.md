@@ -4,7 +4,7 @@
 
 ![GoPortal Dashboard](docs/screenshots/dashboard.png)
 
-> **v1.0.0** — primera versión estable y evolutiva. Launcher multiportal por rol (Asesor, BackOffice, Soporte IT, Administración) con demo interactivo para Vercel.
+> **v1.0.0** — proyecto de arquitectura y desarrollo propio, diseñado para entornos multi-rol y disponible como demostración funcional en mi portafolio web.
 
 **Demo en vivo:** https://goportal-one.vercel.app
 
