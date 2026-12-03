@@ -109,6 +109,19 @@ docker run -d --name goportal-app -p 8090:8090 --env-file .env -v goportal-data:
 - `vercel.json` reescribe `/api/*` a `api/index.js` (Express) y sirve `frontend/shared` + portales.
 - No requiere NGINX ni red interna.
 
+### GPO — Página de inicio por rol (producción)
+
+En producción (`DEMO_MODE=false`) el portal se integra con el dominio:
+
+1. Grupos de seguridad: `GRP-Asesor`, `GRP-BackOffice`, `GRP-Soporte`, `GRP-Administracion`.
+2. GPO por grupo (o filtrada por grupo):
+   - Edge/Chrome ADMX → `HomepageLocation` = `http://goportal.internal/asesor/` (según rol)
+   - Opcional: `User Configuration > Preferences > Windows Settings > Shortcuts` + `Administrative Templates` para restringir navegación.
+3. Vincular a la OU, filtrar por grupo, `gpupdate /force` y validar con `gpresult /r`.
+4. El anclaje cliente (`localStorage goportal_assigned_portal`) refuerza el aislamiento: si el usuario borra `/asesor/` o va a `/`, el Core lo devuelve a su ruta. `/admin/` queda excluido y exige login.
+
+En demo (`DEMO_MODE=true`) este flujo se desactiva; la barra superior permite navegación libre y el toggle “Simular bloqueo de rol” replica el anclaje para demostración.
+
 ## Seguridad
 
 - JWT en cookie `HttpOnly` (`SameSite=lax`, `Secure` en prod), 8h.

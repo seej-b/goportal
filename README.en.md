@@ -4,7 +4,7 @@
 
 ![GoPortal Dashboard](docs/screenshots/dashboard.png)
 
-> **v1.0.0** — architecture and development project designed for multi-role environments, available as a functional demo in my web portfolio.
+> **v1.0.0** — personal architecture and development project created in my free time as a practical lab to solve centralized management of web accesses on multi-role workstations, available as a functional demo in my web portfolio.
 
 **Live demo:** https://goportal-one.vercel.app
 
@@ -25,6 +25,13 @@ Browser → NGINX :8090 → /shared/* (static)
                      → /:slug/ → portal-shell.html → GET /api/portals/:slug/apps
 ```
 One container, two processes (`start.sh`). No frontend build. See `nginx/default.conf` and `docs/TECHNICAL_GUIDE.md` for 100+ concurrent users.
+
+## Production Workflow vs. Demo
+
+**Real production (`DEMO_MODE=false`) — AD + GPO + route pinning:**
+- **AD + GPO:** on a Windows domain, GPO maps each group (Advisor, BackOffice, IT Support, Administration) to its homepage (`/asesor/`, `/backoffice/`, `/soporte/`, `/administracion/`) and enforces navigation restrictions.
+- **Sticky Route Lock:** entering `/asesor/` pins the profile in `localStorage`. Deleting the segment or navigating to `/` or another portal redirects instantly back to its route, isolating the workspace. `/admin/` logs in with credentials and keeps a persistent management session.
+- **Vercel demo (`DEMO_MODE=true`):** auto-lock disabled; top bar lets anyone freely explore all portals and `/admin/` without a domain controller, with an optional “Simulate role lock” toggle to test production behavior.
 
 ## Quick Start
 ```bash
