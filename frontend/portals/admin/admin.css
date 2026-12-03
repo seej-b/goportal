@@ -1,0 +1,434 @@
+/* GoPortal Admin · estilos propios (reutiliza /shared/css/portal.css). */
+.admin-main { max-width: 1100px; }
+.panel {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.panel h2 { margin-top: 0; }
+.panel-head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.panel-head h2 { margin: 0 auto 0 0; }
+.panel-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+/* Pestañas del panel: alternan Portales/Enlaces y Categorías (ver admin.js).
+   Contenedor semitransparente con indicador deslizante sobre la activa. */
+.tabs { position: relative; display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 16px;
+  background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(8px);
+  border: 1px solid var(--borde); border-radius: 12px; padding: 6px; }
+.tab {
+  position: relative; z-index: 1;
+  font: inherit; font-weight: 700; font-size: 0.9rem;
+  border: 1px solid transparent; border-radius: 8px;
+  background: transparent; color: var(--gris);
+  padding: 9px 16px; cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.tab:hover { color: var(--texto); transform: translateY(-1px); }
+.tab:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.tab.active-tab { background: transparent; border-color: transparent; color: #fff; }
+.tab-indicator {
+  position: absolute; top: 6px; bottom: 6px; left: 6px; width: 0;
+  border-radius: 8px; background: #4F46E5;
+  transition: left 0.25s cubic-bezier(0.4, 0, 0.2, 1), width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0; pointer-events: none;
+}
+.hint { color: var(--gris); font-size: 0.85rem; margin: 10px 0 0; }
+.toolbar-title { margin: 0 auto 0 0; font-size: 1.05rem; }
+#form-login, #form-app, #form-portal { display: grid; gap: 12px; max-width: 560px; }
+#form-login label, #form-app label, #form-portal label { display: grid; gap: 6px; font-weight: 600; font-size: 0.9rem; }
+#form-login input, #form-app input, #form-app textarea, #form-portal input,
+#form-portal textarea, #form-portal select, #sel-portal {
+  font: inherit; font-weight: 400;
+  border: 1px solid var(--borde); border-radius: 8px; padding: 9px 12px;
+  background: #fff; color: var(--texto); width: 100%;
+}
+#form-login input:focus-visible, #form-app input:focus-visible,
+#form-app textarea:focus-visible, #form-portal input:focus-visible,
+#form-portal textarea:focus-visible, #form-portal select:focus-visible,
+#sel-portal:focus-visible {
+  outline: 3px solid var(--azul); outline-offset: 1px; border-color: var(--azul);
+}
+/* Controles de formulario cohesivos en todo /admin (refinan las reglas
+   anteriores sin romper selectores existentes). */
+#sec-panel input:not([type="checkbox"]):not([type="color"]):not([type="hidden"]),
+#sec-panel select,
+#sec-panel textarea,
+#form-login input {
+  font: inherit;
+  font-family: inherit;
+  font-weight: 400;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #d0d7de;
+  background: #ffffff;
+  color: var(--texto);
+  width: 100%;
+}
+#sec-panel input:not([type="checkbox"]):not([type="color"]):not([type="hidden"]):focus,
+#sec-panel select:focus,
+#sec-panel textarea:focus,
+#form-login input:focus {
+  outline: none;
+  border-color: var(--morado);
+  box-shadow: 0 0 0 3px rgba(123, 47, 247, 0.15);
+}
+#sec-panel input::placeholder, #sec-panel textarea::placeholder { color: #8a94a6; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+.colors {
+  border: 1px solid var(--borde); border-radius: 8px; padding: 12px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px;
+  margin: 0;
+}
+.colors legend { font-weight: 700; font-size: 0.85rem; padding: 0 6px; }
+.color-field { display: flex !important; flex-direction: row !important; align-items: center; justify-content: space-between; gap: 8px !important; }
+.color-field input[type="color"] { width: 44px; height: 32px; padding: 2px; cursor: pointer; }
+.field-hint { color: var(--gris); font-size: 0.8rem; margin: -6px 0 0; }
+.switch { display: flex !important; flex-direction: row !important; align-items: center; gap: 10px !important; cursor: pointer; }
+.switch input, #form-app .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; border: 0; }
+.switch .track {
+  flex: none; width: 40px; height: 22px; border-radius: 999px;
+  background: var(--borde); position: relative; transition: background 0.15s ease;
+}
+.switch .track::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px;
+  border-radius: 50%; background: #fff; box-shadow: var(--sombra); transition: left 0.15s ease;
+}
+.switch input:checked + .track { background: var(--morado-2); }
+.switch input:checked + .track::after { left: 20px; }
+.switch input:focus-visible + .track { outline: 3px solid var(--azul); outline-offset: 2px; }
+.btn {
+  font: inherit; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.01em;
+  border-radius: 10px; padding: 10px 18px; cursor: pointer;
+  border: 1.5px solid var(--azul); text-decoration: none; display: inline-block;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-primary { background: var(--azul); border-color: var(--azul); color: #fff; }
+.btn-ghost { background: #fff; color: var(--azul-oscuro); }
+.btn-secondary { background: #fff; color: var(--texto); border-color: #d0d7de; }
+.btn-danger { background: #fff; border-color: #C81E1E; color: #C81E1E; }
+.btn-small { padding: 5px 10px; font-size: 0.82rem; }
+.btn:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+/* Hover consistente + estado deshabilitado en toda la vista. */
+.btn:hover { filter: brightness(0.96); transform: translateY(-1px);
+  box-shadow: 0 6px 16px -6px rgba(10, 153, 255, 0.45); }
+.btn:active { transform: translateY(0) scale(0.97); }
+.btn-primary:hover { background: var(--azul-oscuro); border-color: var(--azul-oscuro); }
+.btn-danger:hover { background: #C81E1E; border-color: #C81E1E; color: #fff; }
+.btn:disabled, .btn[disabled] { opacity: 0.5; cursor: not-allowed; filter: none; pointer-events: none; transform: none; }
+.toolbar { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; margin-bottom: 14px; }
+.toolbar label { display: grid; gap: 6px; font-weight: 600; font-size: 0.9rem; }
+#link-ver-portal { margin-left: auto; }
+.table-wrap { overflow-x: auto; background: transparent; border: 0; border-radius: 0; }
+.admin-table { width: 100%; border-collapse: separate; border-spacing: 0 10px; font-size: 0.9rem; min-width: 640px; margin-top: -10px; }
+.admin-table thead th { text-align: left; padding: 6px 14px; border: 0; vertical-align: bottom;
+  color: var(--gris); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: none; }
+/* Filas elevadas: cada registro es una tarjeta con hover y bento shadow. */
+.admin-table tbody tr {
+  background: var(--blanco);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.admin-table tbody tr:hover { transform: translateY(-1px); box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.14); }
+.admin-table tbody td {
+  text-align: left; padding: 12px 14px; vertical-align: middle; border: 0;
+  border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde);
+}
+.admin-table tbody td:first-child {
+  border-left: 1px solid var(--borde); border-radius: 12px 0 0 12px; font-weight: 700;
+}
+.admin-table tbody td:last-child {
+  border-right: 1px solid var(--borde); border-radius: 0 12px 12px 0;
+}
+.admin-table td.url { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.admin-table td.actions { white-space: nowrap; text-align: right; }
+/* Destacado con brillo: reutiliza la estrella del portal. */
+.cell-star { color: #B45309; font-weight: 800; text-shadow: 0 0 10px rgba(245, 158, 11, 0.55); white-space: nowrap; }
+.form-actions { display: flex; gap: 10px; }
+/* Login centrado estilo SaaS: tarjeta compacta con entrada suave. */
+.login-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  padding: 24px 12px;
+}
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  animation: login-in 0.35s ease both;
+}
+.login-card h2 { text-align: center; }
+.login-sub { text-align: center; margin: 0 0 4px; }
+.btn-block { width: 100%; }
+@keyframes login-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .login-card { animation: none; }
+  .admin-main .btn, .admin-main .tab, .admin-main .card, .admin-main .panel,
+  .admin-table tbody tr, .stat, .tab-indicator, .switch .track::after {
+    transition: none;
+  }
+}
+/* Zona de Peligro: eliminación irreversible de portales. */
+.danger-zone { border: 1px solid #ffcccc; background: #fff5f5; margin-top: 40px; }
+.danger-zone h2 { color: #A12020; }
+/* Modal de confirmación crítica (2 pasos). */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(22, 26, 38, 0.5);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal {
+  background: #fff;
+  border: 1px solid #ffcccc;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-hover);
+  padding: 22px;
+  max-width: 460px;
+  width: 100%;
+  display: grid;
+  gap: 12px;
+}
+.modal h2 { margin: 0; color: #A12020; }
+.modal p { margin: 0; color: var(--texto); font-size: 0.92rem; }
+
+/* === Rediseño Enterprise (solo /admin): Midnight Blue + Indigo + Slate === */
+.admin-main {
+  --ink: #0F172A;
+  --indigo: #6366F1;
+  --indigo-dark: #4F46E5;
+  --slate-100: #F1F5F9;
+  --slate-300: #CBD5E1;
+  --slate-500: #64748B;
+}
+
+/* Micro-interacciones suaves en controles y tarjetas. */
+.admin-main .btn, .admin-main .tab, .admin-main .card, .admin-main .panel {
+  transition: all 0.2s ease;
+}
+.admin-main .btn:hover, .admin-main .tab:hover { transform: translateY(-2px); }
+.tab.active-tab { background: #4F46E5; border-color: #4F46E5; }
+.btn-primary { background: var(--indigo, #6366F1); border-color: var(--indigo, #6366F1); }
+.btn-primary:hover { background: var(--indigo-dark, #4F46E5); border-color: var(--indigo-dark, #4F46E5); }
+
+/* Dashboard Bento: métricas sobre Midnight con acento Indigo. */
+.bento { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+/* Dashboard sobrio: superficie slate con borde fino y sombra suave
+ * (sin degradados saturados). */
+.stat {
+  background: #1E293B;
+  border: 1px solid #334155;
+  color: #fff;
+  border-radius: 14px;
+  padding: 18px 16px;
+  display: grid; gap: 4px; align-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.stat:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); }
+.stat-num { font-size: 1.8rem; font-weight: 800; line-height: 1.1; color: #818CF8; }
+.stat-label { color: #CBD5E1; font-size: 0.82rem; }
+.stat-ok { color: #4ADE80; }
+.stat-bad { color: #F87171; }
+
+/* Live Preview: acciones por tarjeta. */
+.preview-actions { display: flex; gap: 10px; align-items: center; margin-top: 4px; }
+.btn-edit-card { margin-left: auto; }
+
+/* Formularios como modales Overlay Glassmorphism (reemplazan el desplegable plano).
+ * Se activan con el mismo hidden de siempre: :not([hidden]) = visible. */
+#sec-form:not([hidden]),
+#sec-portal-form:not([hidden]),
+#sec-cat-form:not([hidden]) {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  overflow-y: auto; padding: 48px 16px;
+  margin: 0; border: 0; border-radius: 0; max-width: none;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+#sec-form:not([hidden]) > h2,
+#sec-portal-form:not([hidden]) > h2,
+#sec-cat-form:not([hidden]) > h2 { color: #fff; }
+#sec-form:not([hidden]) > form,
+#sec-portal-form:not([hidden]) > form,
+#sec-cat-form:not([hidden]) > form {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+  padding: 24px;
+  width: 100%; max-width: 560px;
+}
+.modal-backdrop { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.header-status { display: flex; gap: 8px; align-items: center; }
+#admin-msg.error { background: #FDE8E8; border-color: #F2B8B8; color: #7A1A1A; }
+
+/* Aislamiento estricto: el contenedor administrativo nunca se muestra sin
+ * sesión, ni siquiera si una regla futura pisara el atributo hidden. */
+#admin-app-content[hidden] { display: none !important; }
+#sec-panel[hidden], #sec-login[hidden] { display: none !important; }
+
+/* Comboboxes SaaS: chevron índigo propio en todos los selects de /admin
+ * (filtros de portal, categorías y modales). Solo aplica aquí: este CSS
+ * únicamente carga en el panel, sin tocar los portales públicos. */
+#sec-panel select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234F46E5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding: 10px 40px 10px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1E293B;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+#sec-panel select::-ms-expand { display: none; }
+#sec-panel select:hover { border-color: #CBD5E1; }
+#sec-panel select:focus {
+  outline: none;
+  border-color: #6366F1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+#sec-panel select:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Live Preview: elevación propia de sus tarjetas. */
+#preview-grid .card:hover { transform: translateY(-3px); }
+[data-theme="dark"] #preview-grid .card:hover {
+  box-shadow: 0 8px 24px rgba(55, 48, 163, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Modo oscuro: superficies del panel que usan blancos fijos. */
+[data-theme="dark"] .panel,
+[data-theme="dark"] .admin-table tbody tr,
+[data-theme="dark"] .modal,
+[data-theme="dark"] .login-card,
+[data-theme="dark"] .btn-ghost,
+[data-theme="dark"] .btn-secondary,
+[data-theme="dark"] .btn-danger { background-color: var(--bg-card); }
+[data-theme="dark"] #sec-panel input:not([type="checkbox"]):not([type="color"]):not([type="hidden"]),
+[data-theme="dark"] #sec-panel select,
+[data-theme="dark"] #sec-panel textarea,
+[data-theme="dark"] #form-login input {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+[data-theme="dark"] .tabs { background: rgba(30, 41, 59, 0.65); }
+[data-theme="dark"] .btn-danger { color: #F87171; border-color: #7f1d1d; }
+[data-theme="dark"] .btn-danger:hover { background: #7f1d1d; border-color: #7f1d1d; color: #fff; }
+[data-theme="dark"] .danger-zone { background: #2a1215; border-color: #7f1d1d; }
+[data-theme="dark"] .danger-zone h2, [data-theme="dark"] .modal h2 { color: #F87171; }
+[data-theme="dark"] .modal-backdrop { background: rgba(2, 6, 23, 0.65); }
+[data-theme="dark"] #admin-msg.error { background: rgba(248, 113, 113, 0.12); border-color: rgba(248, 113, 113, 0.4); color: #FCA5A5; }
+[data-theme="dark"] .cell-star { color: #FBBF24; }
+[data-theme="dark"] .switch .track { background: var(--border-color); }
+
+/* Modo oscuro: formularios en overlay (Nueva/Editar app, portal, categoría).
+ * Sin esto el form queda blanco glass con labels blancas heredadas → ilegible
+ * (ver captura "Editar aplicación"). En dark el contenedor pasa a slate. */
+[data-theme="dark"] #sec-form:not([hidden]),
+[data-theme="dark"] #sec-portal-form:not([hidden]),
+[data-theme="dark"] #sec-cat-form:not([hidden]) {
+  background: rgba(2, 6, 23, 0.72);
+}
+[data-theme="dark"] #sec-form:not([hidden]) > form,
+[data-theme="dark"] #sec-portal-form:not([hidden]) > form,
+[data-theme="dark"] #sec-cat-form:not([hidden]) > form {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  color: var(--text-primary);
+}
+[data-theme="dark"] #sec-form:not([hidden]) > h2,
+[data-theme="dark"] #sec-portal-form:not([hidden]) > h2,
+[data-theme="dark"] #sec-cat-form:not([hidden]) > h2 {
+  color: var(--text-primary);
+}
+[data-theme="dark"] #form-app label,
+[data-theme="dark"] #form-portal label,
+[data-theme="dark"] #form-cat label {
+  color: var(--text-primary);
+}
+[data-theme="dark"] .field-hint,
+[data-theme="dark"] #sec-form .hint,
+[data-theme="dark"] #sec-portal-form .hint,
+[data-theme="dark"] #sec-cat-form .hint {
+  color: var(--text-secondary);
+}
+[data-theme="dark"] #sec-panel input::placeholder,
+[data-theme="dark"] #sec-panel textarea::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+[data-theme="dark"] #sec-panel select option {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .colors {
+  border-color: var(--border-color);
+}
+[data-theme="dark"] .colors legend {
+  color: var(--text-primary);
+}
+[data-theme="dark"] .color-field input[type="color"] {
+  background-color: var(--bg-main);
+  border-color: var(--border-color);
+}
+[data-theme="dark"] #sec-panel select {
+  background-color: var(--bg-main);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+  box-shadow: none;
+}
+
+/* Filtros de aplicaciones (búsqueda + categoría). */
+.filters-bar {
+  align-items: end;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  padding: 12px 14px;
+}
+.filters-bar label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.filter-search {
+  flex: 1 1 240px;
+  min-width: 200px;
+}
+#filtro-apps-cat {
+  min-width: 190px;
+}
+#apps-count {
+  margin: 0 0 2px auto;
+  white-space: nowrap;
+}
+[data-theme="dark"] .filters-bar {
+  background-color: var(--bg-card);
+}

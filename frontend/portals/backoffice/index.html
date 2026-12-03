@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" data-portal="backoffice">
+<head>
+  <script>try{var t=localStorage.getItem('goportal_theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(_){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GoPortal — Role-Based Corporate Workspace Launcher · BackOffice — ERP y operaciones">
+  <title>GoPortal — BackOffice — Role-Based Corporate Workspace Launcher</title>
+  <link rel="icon" type="image/svg+xml" href="/shared/assets/favicon.svg">
+  <link rel="stylesheet" href="/shared/css/portal.css">
+</head>
+<body>
+  <div class="top-accent" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <img class="logo" src="/shared/assets/logo.svg" alt="GoPortal" width="220" height="48" onerror="this.style.display='none'">
+      <div class="brand-sep" aria-hidden="true"></div>
+      <div class="brand">
+        <h1><span id="portal-nombre">GoPortal — BackOffice</span> <span id="portal-badge" class="badge-backoffice">BACKOFFICE</span></h1>
+        <p id="subtitulo">Workspace BackOffice · ERP, logística y calidad</p>
+      </div>
+      <div class="header-status">
+        <span id="status-badge" class="status" role="status">Cargando…</span>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambiar a modo oscuro"><svg class="theme-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun-icon"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="7.1" y2="7.1"/><line x1="16.9" y1="16.9" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="7.1" y2="16.9"/><line x1="16.9" y1="7.1" x2="19.1" y2="4.9"/></g><g class="moon-icon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></g></svg></button>
+      </div>
+    </div>
+    <div class="searchbar-wrap">
+      <label class="visually-hidden" for="buscador">Buscar aplicaciones</label>
+      <input type="search" id="buscador" placeholder="Buscar…" autocomplete="off" aria-describedby="contador">
+      <p id="contador" class="contador" aria-live="polite"></p>
+    </div>
+  </header>
+  <main>
+    <noscript><div class="aviso">Este portal necesita JavaScript.</div></noscript>
+    <div id="aviso-config" class="aviso" hidden></div>
+    <nav aria-label="Filtrar por categoría"><div id="categorias" class="chips"></div></nav>
+    <section id="seccion-destacados" aria-labelledby="titulo-destacados">
+      <h2 id="titulo-destacados">Accesos destacados</h2>
+      <div id="destacados" class="grid"></div>
+    </section>
+    <section aria-labelledby="titulo-todas">
+      <h2 id="titulo-todas">Todas las aplicaciones <span class="h2-sub" id="h2-total"></span></h2>
+      <div id="grid" class="grid"></div>
+      <div id="vacio" class="vacio" hidden>
+        <p><strong>Sin resultados.</strong><br>Prueba con otra palabra o cambia de categoría.</p>
+        <button type="button" id="limpiar">Limpiar búsqueda</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <span id="footer-nombre">GoPortal — BackOffice · Corporate Workspace</span>
+      <span id="estado-footer">Estado: cargando…</span>
+    </div>
+  </footer>
+  <script src="/shared/js/core.js" defer></script>
+  <script src="/shared/js/theme.js" defer></script>
+  <script src="/shared/js/demo.js" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      GoPortal.init({ portalSlug: document.documentElement.dataset.portal, apiBase: '/api' });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script>try{var t=localStorage.getItem('goportal_theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(_){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GoPortal — Role-Based Corporate Workspace Launcher · Admin">
+  <title>GoPortal — Admin — Role-Based Corporate Workspace Launcher</title>
+  <link rel="icon" type="image/svg+xml" href="/shared/assets/favicon.svg">
+  <link rel="stylesheet" href="/shared/css/portal.css">
+  <link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+  <div class="top-accent" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <img class="logo" src="/shared/assets/logo.svg" alt="GoPortal" width="220" height="48" onerror="this.style.display='none'">
+      <div class="brand-sep" aria-hidden="true"></div>
+      <div class="brand">
+        <h1>GoPortal <span class="badge-admin">ADMIN</span></h1>
+        <p>Gestión de workspaces por rol</p>
+      </div>
+      <div class="header-status">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambiar a modo oscuro"><svg class="theme-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun-icon"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="7.1" y2="7.1"/><line x1="16.9" y1="16.9" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="7.1" y2="16.9"/><line x1="16.9" y1="7.1" x2="19.1" y2="4.9"/></g><g class="moon-icon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></g></svg></button>
+        <span id="admin-user" class="status" hidden></span>
+        <button id="btn-logout" type="button" class="btn btn-ghost" hidden disabled>Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <noscript><div class="aviso">El panel admin necesita JavaScript.</div></noscript>
+    <div id="admin-msg" class="aviso" hidden></div>
+
+    <section id="sec-login" hidden>
+      <div class="login-wrap">
+        <div class="panel login-card">
+          <h2>Ingresar</h2>
+          <p class="hint login-sub">Panel de administración · Demo: admin / demo1234</p>
+          <form id="form-login">
+            <label>Usuario <input id="login-user" name="username" autocomplete="username" required></label>
+            <label>Contraseña <input id="login-pass" name="password" type="password" autocomplete="current-password" required></label>
+            <button class="btn btn-primary btn-block" type="submit">Entrar</button>
+          </form>
+          <p class="hint" style="text-align:center;margin-top:10px">En Vercel usa <code>admin / change_in_production</code> o <code>demo / demo1234</code> (DEMO_MODE).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-panel" hidden>
+    <div id="admin-app-content" hidden>
+      <section class="panel" id="sec-dashboard" aria-label="Resumen">
+        <div class="panel-head">
+          <h2>Resumen</h2>
+          <div class="panel-actions">
+            <button id="btn-refresh-dash" type="button" class="btn btn-ghost btn-small">↻ Actualizar</button>
+          </div>
+        </div>
+        <div class="bento">
+          <div class="stat"><span class="stat-num" id="stat-portales">…</span><span class="stat-label">Portales</span></div>
+          <div class="stat"><span class="stat-num" id="stat-apps">…</span><span class="stat-label">Aplicaciones</span></div>
+          <div class="stat"><span class="stat-num" id="stat-categorias">…</span><span class="stat-label">Categorías activas</span></div>
+          <div class="stat"><span class="stat-num stat-ok" id="stat-sistema">…</span><span class="stat-label">Estado del sistema</span></div>
+        </div>
+      </section>
+      <nav class="tabs" aria-label="Secciones">
+        <span class="tab-indicator" aria-hidden="true"></span>
+        <button type="button" id="tab-enlaces" class="tab active-tab" aria-selected="true" data-tab="pane-enlaces">Portales y Enlaces</button>
+        <button type="button" id="tab-categorias" class="tab" aria-selected="false" data-tab="pane-categorias">Categorías</button>
+        <button type="button" id="tab-preview" class="tab" aria-selected="false" data-tab="pane-preview">Vista Previa · Live</button>
+      </nav>
+      <div id="pane-enlaces" class="tab-pane">
+      <section class="panel" id="sec-portales">
+        <div class="panel-head">
+          <h2>Portales</h2>
+          <div class="panel-actions" id="portal-actions" hidden>
+            <button id="btn-nuevo-portal" type="button" class="btn btn-primary btn-small">+ Nuevo portal</button>
+            <button id="btn-editar-portal" type="button" class="btn btn-ghost btn-small">Editar portal</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <label>Portal
+            <select id="sel-portal"></select>
+          </label>
+          <a id="link-ver-portal" class="btn btn-ghost" href="/asesor/" target="_blank" rel="noopener">Ver portal →</a>
+        </div>
+        <p class="hint" id="portal-info"></p>
+      </section>
+
+      <div class="toolbar">
+        <h2 class="toolbar-title">Aplicaciones de <span id="apps-portal-nombre">…</span></h2>
+        <button id="btn-nueva" type="button" class="btn btn-primary">+ Nueva app</button>
+      </div>
+
+      <div class="toolbar filters-bar" id="apps-filtros">
+        <label class="filter-search">Buscar
+          <input id="filtro-apps-q" type="search" placeholder="Buscar por nombre, URL o descripción…" autocomplete="off">
+        </label>
+        <label>Categoría
+          <select id="filtro-apps-cat">
+            <option value="">Todas las categorías</option>
+          </select>
+        </label>
+        <button id="btn-limpiar-filtros" type="button" class="btn btn-ghost btn-small" hidden>Limpiar</button>
+        <span id="apps-count" class="hint" aria-live="polite"></span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr>
+            <th>Nombre</th><th>Categoría</th><th>URL</th><th>★</th><th>Orden</th><th></th>
+          </tr></thead>
+          <tbody id="apps-tbody"></tbody>
+        </table>
+      </div>
+
+      <section class="panel danger-zone" id="sec-danger" hidden>
+        <h2>Zona de Peligro</h2>
+        <p class="hint">Eliminar un portal borra de forma permanente sus aplicaciones y categorías.</p>
+        <div class="form-actions">
+          <button id="btn-zona-borrar" type="button" class="btn btn-danger">Eliminar este portal</button>
+        </div>
+      </section>
+
+      </div>
+      <div id="pane-categorias" class="tab-pane" hidden>
+      <section class="panel" id="sec-categorias">
+        <div class="panel-head">
+          <h2>Gestión de Categorías</h2>
+          <div class="panel-actions" id="cat-actions" hidden>
+            <button id="btn-nueva-cat" type="button" class="btn btn-primary btn-small">+ Nueva categoría</button>
+          </div>
+        </div>
+        <p class="hint">Renombrar una categoría actualiza solo las apps de su portal. Eliminarla con apps en uso exige reasignarlas.</p>
+        <div class="toolbar">
+          <label>Portal
+            <select id="filtro-portal-categorias"></select>
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr>
+              <th>Nombre</th><th>Orden</th><th>En uso</th><th></th>
+            </tr></thead>
+            <tbody id="cats-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+      </div>
+      <div id="pane-preview" class="tab-pane" hidden>
+      <section class="panel" id="sec-preview">
+        <div class="panel-head">
+          <h2>Vista Previa · Live</h2>
+        </div>
+        <p class="hint">Tarjetas idénticas a las del portal. El lápiz ✎ abre la edición in-situ.</p>
+        <div class="toolbar">
+          <label>Portal
+            <select id="sel-preview"></select>
+          </label>
+          <a id="link-preview-ver" class="btn btn-ghost" href="/asesor/" target="_blank" rel="noopener">Abrir portal →</a>
+        </div>
+        <div id="preview-grid" class="grid"></div>
+        <div id="preview-vacio" class="vacio" hidden>
+          <p><strong>Sin aplicaciones.</strong><br>Agrega la primera con “+ Nueva app”.</p>
+        </div>
+      </section>
+      </div>
+
+      <section id="sec-portal-form" class="panel" hidden>
+        <h2 id="portal-form-titulo">Nuevo portal</h2>
+        <form id="form-portal">
+          <input type="hidden" id="p-original-slug">
+          <div class="grid-2">
+            <label>Slug (URL: /<span id="p-slug-preview">nuevo</span>/)
+              <input id="p-slug" required pattern="[a-z0-9-]{2,40}" minlength="2" maxlength="40"
+                     placeholder="ej. ventas-norte" autocomplete="off">
+            </label>
+            <label>Título <input id="p-titulo" required minlength="2" placeholder="GoPortal — Ventas Norte"></label>
+          </div>
+          <label>Subtítulo <input id="p-subtitulo" placeholder="Workspace · Equipo Ventas Norte"></label>
+          <div class="grid-2">
+            <label>Badge (texto corto) <input id="p-badge-text" maxlength="12" placeholder="VN"></label>
+            <label>Estilo de badge
+              <select id="p-badge-class">
+                <option value="badge-generico">Genérico</option>
+                <option value="badge-asesor">ASESOR</option>
+                <option value="badge-backoffice">BACKOFFICE</option>
+                <option value="badge-soporte">SOPORTE IT</option>
+                <option value="badge-admin">ADMIN</option>
+              </select>
+            </label>
+          </div>
+          <fieldset class="colors">
+            <legend>Tema visual (se inyecta en :root)</legend>
+            <label class="color-field">Principal <input id="c-morado" type="color" value="#5B00B8"></label>
+            <label class="color-field">Secundario <input id="c-morado-2" type="color" value="#7B2FF7"></label>
+            <label class="color-field">Acento <input id="c-azul" type="color" value="#0A99FF"></label>
+            <label class="color-field">Fondo <input id="c-fondo" type="color" value="#F4F6FB"></label>
+          </fieldset>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Guardar portal</button>
+            <button id="btn-cancelar-portal" type="button" class="btn btn-ghost">Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="sec-form" class="panel" hidden>
+        <h2 id="form-titulo">Nueva aplicación</h2>
+        <form id="form-app" novalidate>
+          <input type="hidden" id="f-rowid">
+          <label>Nombre <input id="f-nombre" required minlength="2" maxlength="80" autocomplete="off"></label>
+          <label>URL <input id="f-url" type="url" inputmode="url" placeholder="https://…" required
+                 aria-describedby="f-url-hint" autocomplete="off"></label>
+          <small class="field-hint" id="f-url-hint">Debe iniciar con http:// o https:// e incluir un dominio.</small>
+          <label>Categoría <select id="app-categoria" name="categoria" required></select></label>
+          <label>Descripción <textarea id="f-descripcion" rows="2" maxlength="280"></textarea></label>
+          <label class="switch"><input id="f-destacado" type="checkbox"><span class="track" aria-hidden="true"></span><span>Destacada</span></label>
+          <label>Orden <input id="f-orden" type="number" min="0" step="1" placeholder="Vacío = automático"></label>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Guardar</button>
+            <button id="btn-cancelar" class="btn btn-ghost" type="button">Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="sec-cat-form" class="panel" hidden>
+        <h2 id="cat-form-titulo">Nueva categoría</h2>
+        <form id="form-cat" novalidate>
+          <input type="hidden" id="c-rowid">
+          <input type="hidden" id="c-portal">
+          <p class="hint" id="cat-portal-hint" style="margin:0"></p>
+          <div class="grid-2">
+            <label>Nombre <input id="c-nombre" required minlength="2" maxlength="40" autocomplete="off"></label>
+            <label>Orden <input id="c-orden" type="number" min="0" step="1" placeholder="Vacío = al final"></label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Guardar</button>
+            <button id="btn-cancelar-cat" class="btn btn-ghost" type="button">Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <div id="modal-borrar" class="modal-backdrop" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-borrar-titulo">
+          <h2 id="modal-borrar-titulo">Eliminar portal</h2>
+          <p id="modal-borrar-texto">Esta acción es <strong>irreversible</strong>.</p>
+          <label>Escribe <strong>ELIMINAR</strong> para habilitar la confirmación
+            <input id="modal-borrar-input" autocomplete="off" placeholder="ELIMINAR">
+          </label>
+          <div class="form-actions">
+            <button id="modal-borrar-cancelar" type="button" class="btn btn-secondary">Cancelar</button>
+            <button id="modal-borrar-confirmar" type="button" class="btn btn-danger" disabled>Eliminar definitivamente</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>GoPortal — Role-Based Corporate Workspace Launcher · v1.0.0</span>
+      <span id="footer-portals"></span>
+    </div>
+  </footer>
+
+  <script src="/shared/js/theme.js" defer></script>
+  <script src="./admin.js" defer></script>
+</body>
+</html>

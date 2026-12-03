@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="48" viewBox="0 0 220 48" role="img" aria-label="GoPortal">
+  <rect width="220" height="48" rx="10" fill="#0F172A"/>
+  <rect width="220" height="48" rx="10" fill="none" stroke="#1E293B"/>
+  <g transform="translate(14,12)">
+    <rect width="24" height="24" rx="6" fill="#6366F1"/>
+    <text x="12" y="16.5" text-anchor="middle" font-family="system-ui, Arial, sans-serif" font-size="11" font-weight="800" fill="#fff">GP</text>
+  </g>
+  <text x="48" y="20" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="15" font-weight="800" letter-spacing="-0.02em" fill="#F8FAFC">GoPortal</text>
+  <text x="48" y="34" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="#94A3B8">WORKSPACE LAUNCHER</text>
+</svg>

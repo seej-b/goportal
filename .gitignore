@@ -1,0 +1,11 @@
+node_modules/
+/data/
+.env
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+dist/
+.vercel/
